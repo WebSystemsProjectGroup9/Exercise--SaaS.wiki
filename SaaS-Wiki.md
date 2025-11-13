@@ -17,6 +17,7 @@ multer: allows the server to receive uploaded images.
 runtime: nodejs20
 ```
 app.yaml
+gcloud config set project vision-saas-demo
 
 ```
 gcloud services enable appengine.googleapis.com cloudbuild.googleapis.com
@@ -36,6 +37,7 @@ gcloud iam service-accounts add-iam-policy-binding saas-477822@appspot.gservicea
 ```
 
 ```
+
 gcloud app deploy
 gcloud app browse
 

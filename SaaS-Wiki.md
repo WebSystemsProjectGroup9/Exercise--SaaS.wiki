@@ -51,7 +51,7 @@ if (process.env.GOOGLE_CLOUD_PROJECT) {
 }
 ```
 
-**4. Sending the image to the Vision API**
+**5. Sending the image to the Vision API**
 
 Inside the upload route, we take the uploaded image buffer and call:
 ```
@@ -59,7 +59,7 @@ client.labelDetection(imageBuffer)
 ```
 The Vision API returns a list of labels and each label has a confidence score.
 
-5. Showing the results
+**6. Showing the results**
 
 To show the uploaded image back to the user, we convert the image to Base64 and put it directly inside an <img> tag.
 Then we build a simple HTML page that shows the result 

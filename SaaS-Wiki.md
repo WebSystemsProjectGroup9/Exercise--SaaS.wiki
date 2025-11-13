@@ -137,6 +137,7 @@ gcloud app browse
 4. Fixed IAM permissions for the App Engine default service account so that Cloud Build and storage work.
 
 **Create app.yaml**
+
 In the project root we added:
 
 ```
@@ -145,10 +146,10 @@ instance_class: F1
 env_variables:
   NODE_ENV: "production"
 ```
-
 This tells App Engine to use the Node.js 20 standard environment.
 
 **Configure package.json**
+
 We added a start script so GAE knows how to run the app:
 ```
 "scripts": {
@@ -157,6 +158,7 @@ We added a start script so GAE knows how to run the app:
 ```
 
 **Deploy with gcloud**
+
 From the project folder, we ran:
 ```
 gcloud config set project <project-id>
@@ -170,12 +172,10 @@ Started node server.js
 Used the default service account for Vision API authentication
 
 **Access the app**
+
 Once deployment finished, the app was available at:
 
 https://vision-saas-demo.wl.r.appspot.com/
-
-
-This URL is what we use for the “app” link and demonstration screenshots.
 
 
 

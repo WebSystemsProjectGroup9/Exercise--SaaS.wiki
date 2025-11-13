@@ -2,7 +2,7 @@
 
 # Demonstration
 Before
-<img width="800" height="auto" alt="image" src="https://github.com/user-attachments/assets/e16740bc-0fc7-4986-b7f8-df5dde5b4c33" />
+<img width="1000" height="auto" alt="image" src="https://github.com/user-attachments/assets/e16740bc-0fc7-4986-b7f8-df5dde5b4c33" />
 
 
 

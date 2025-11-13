@@ -124,7 +124,7 @@ gcloud app browse
 
 ```
 
-###8. How we deployed to Google App Engine (GAE)
+### 8. How we deployed to Google App Engine (GAE)
 
 **Create GCP project and enable APIs**
 

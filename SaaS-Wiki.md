@@ -8,6 +8,9 @@ After
 
 
 # explanation
+### Server Setup
+
+**1. importa package need**
 
 ```
 const express = require('express');
@@ -17,114 +20,51 @@ app.listen(port);
 ```
 uses Node.js + Express to create a basic web server, Google App Engine automatically uses this port to run the app.
 
+**2. Serving the Frontend**
 ```
 app.use(express.static('public'));
 ```
-We serve public/index.html as the upload page and allows users to access the upload form through the browser.
-
-```
-upload.single('image')
-```
-
-1. Server Setup
-
-server.js uses Node.js + Express to create a basic web server:
-
-const express = require('express');
-const app = express();
-const port = process.env.PORT || 8080;
-app.listen(port);
-
-
-Google App Engine automatically uses this port to run the app.
-
-2. Serving the Frontend
-
 We serve public/index.html as the upload page:
-
-app.use(express.static('public'));
-
 
 This allows users to access the upload form through the browser.
 
-3. Uploading an Image
+**3. Uploading image**
 
-We use multer to handle the uploaded file:
-
-upload.single('image')
-
-
-The image file is saved temporarily on the server and then sent to the Vision API.
-
-4. Calling Google Cloud Vision API
-
-The Vision client is created inside server.js:
-
-const vision = require('@google-cloud/vision');
-const client = new vision.ImageAnnotatorClient();
-
-
-We analyze the uploaded image using:
-
-const [result] = await client.labelDetection(req.file.path);
-
-
-The API returns labels detected in the image.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+To handle uploads, We use Multer with memoryStorage().
+That means the uploaded image is stored in memory instead of being saved as an actual file.
 ```
-npm i multer @google-cloud/vision
+app.post("/upload", upload.single("pic"), ...)
 ```
-This step installs two packages:
+receives the uploaded file from HTML form.
 
-multer: allows the server to receive uploaded images.
+**4. Vision API setup**
 
-@google-cloud/vision: allows the server to use Google’s Vision API for image recognition
-
+Checks whether I’m running on my own computer or in App Engine:
 ```
-runtime: nodejs20
-```
-app.yaml
-gcloud config set project vision-saas-demo
-
-```
-gcloud services enable appengine.googleapis.com cloudbuild.googleapis.com
-$PN = gcloud projects describe saas-477822 --format="value(projectNumber)"
-gcloud projects add-iam-policy-binding saas-477822 `
-  --member="serviceAccount:$PN@cloudbuild.gserviceaccount.com" `
-  --role="roles/appengine.deployer"
-
-gcloud projects add-iam-policy-binding saas-477822 `
-  --member="serviceAccount:$PN@cloudbuild.gserviceaccount.com" `
-  --role="roles/storage.admin"
-
-gcloud iam service-accounts add-iam-policy-binding saas-477822@appspot.gserviceaccount.com `
-  --member="serviceAccount:$PN@cloudbuild.gserviceaccount.com" `
-  --role="roles/iam.serviceAccountUser"
-
+let client;
+if (process.env.GOOGLE_CLOUD_PROJECT) {
+    client = new vision.ImageAnnotatorClient();
+} else {
+    client = new vision.ImageAnnotatorClient({
+        keyFilename: path.join(__dirname, "vision-saas-key.json")
+    });
+}
 ```
 
+**4. Sending the image to the Vision API**
+
+Inside the upload route, we take the uploaded image buffer and call:
 ```
-
-gcloud app deploy
-gcloud app browse
-
+client.labelDetection(imageBuffer)
 ```
+The Vision API returns a list of labels and each label has a confidence score.
 
-### 8. How we deployed to Google App Engine (GAE)
+5. Showing the results
+
+To show the uploaded image back to the user, we convert the image to Base64 and put it directly inside an <img> tag.
+Then we build a simple HTML page that shows the result 
+
+### How we deployed to Google App Engine (GAE)
 
 **Create GCP project and enable APIs**
 
@@ -177,8 +117,6 @@ Once deployment finished, the app was available at:
 
 https://vision-saas-demo.wl.r.appspot.com/
 
-
-
-
-
 # state of system
+
+**WORKING**
